@@ -1,17 +1,11 @@
 class Keel < Formula
   desc "Create, understand, and maintain iOS projects from the terminal"
   homepage "https://github.com/GRimAce11/Keel"
-  url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "75bc785cb54a19c1f968f0fd53a0afb0e2d40e4c0c6d84fabae9224983e18756"
+  url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.7.1.tar.gz"
+  sha256 "8dda8e92b79ff8fdde937062afd52334a5a11bbe8ed85fb98b52161458563b4f"
   license "MIT"
 
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/GRimAce11/homebrew-tap/releases/download/bottle-1.7.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "51fa7674b752a85da7e40d0d9e4d6b82a06c2c484b59dc99579c2f6dc6b48b25"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d4bcaaa8e4d39a35b166e10f009d78981a89e1c376255b4105b7a4dfa8c866e"
-  end
 
   # Swift 6.0 tools, which ship with Xcode 16.0. This said Xcode 16.3 and
   # :ventura for several releases, which promised an install that could not
