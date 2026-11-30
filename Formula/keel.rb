@@ -7,6 +7,12 @@ class Keel < Formula
 
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/GRimAce11/homebrew-tap/releases/download/bottle-1.5.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "475552daec44b65cddedddb203c6d366fedfbf6e97779f8feeb0c7a02d007571"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6bbd037e7aa8af7865f6f15e4c031f2e75f32b6c4b100d3c29398f9eb195caa8"
+  end
+
   # Swift 6.0 tools, which ship with Xcode 16.0. This said Xcode 16.3 and
   # :ventura for several releases, which promised an install that could not
   # work — 16.3 cannot be installed before macOS 15, so a Sonoma user got a
