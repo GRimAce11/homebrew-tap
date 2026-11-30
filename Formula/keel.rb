@@ -1,8 +1,8 @@
 class Keel < Formula
   desc "Create, understand, and maintain iOS projects from the terminal"
   homepage "https://github.com/GRimAce11/Keel"
-  url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.6.0.tar.gz"
-  sha256 "a6d76a53dd30928d51d13261c06e6c3ee9ff2d9593c696938ba7faf5b10390eb"
+  url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.7.0.tar.gz"
+  sha256 "75bc785cb54a19c1f968f0fd53a0afb0e2d40e4c0c6d84fabae9224983e18756"
   license "MIT"
 
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
