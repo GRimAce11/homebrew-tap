@@ -44,14 +44,16 @@ jobs:
         # assigned a runner blocks everything downstream rather than failing.
         # An unusable label is worse than a missing platform.
         #
-        # macos-14 is back from v1.2.1, which lowered the tools version to
-        # Swift 6.0 — it cannot host the Xcode 16.3 that 6.1 required.
+        # macos-14 is gone as of Keel 1.5.0 (30 Nov 2026): GitHub cancels the
+        # job at once with "The configuration 'macos-14-arm64-us-default' is
+        # not supported", and one cancelled leg skips Publish for all of them.
+        # Sonoma still installs; it builds from source, as the formula allows.
         #
         # macos-26 is arm64 and free, and without it every Mac on current
         # macOS falls back to the Sequoia bottle. Intel was considered and
         # declined: the only remaining x86_64 label is billed, and Apple
         # stopped shipping Intel in 2023.
-        os: [macos-26, macos-15, macos-14]
+        os: [macos-26, macos-15]
 
     steps:
       - uses: actions/checkout@v4
