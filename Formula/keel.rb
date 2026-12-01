@@ -1,23 +1,57 @@
 class Keel < Formula
   desc "Understand iOS and Android codebases from the terminal"
   homepage "https://github.com/GRimAce11/Keel"
-  url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.9.0.tar.gz"
-  sha256 "422e6becb08763a67c0c2ee204e3f409bdbc1ba3af64fa6f89dff0dfba076463"
+  version "1.9.0"
   license "MIT"
-
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
 
-  # Swift 6.0 tools, which ship with Xcode 16.0. This said Xcode 16.3 and
-  # :ventura for several releases, which promised an install that could not
-  # work — 16.3 cannot be installed before macOS 15, so a Sonoma user got a
-  # compile error rather than a binary. v1.2.1 lowered the tools version, and
-  # this is the first formula that can honestly reach back to Sonoma.
-  #
-  # Keel runs on Ventura; it is the build that cannot happen there.
-  depends_on xcode: ["16.0", :build]
-  depends_on macos: :sonoma
+  bottle do
+    root_url "https://github.com/GRimAce11/homebrew-tap/releases/download/bottle-1.9.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b9145b64acbe8d5c1f395a047ddc9ff007811a66733997c5e825bb3f3e5be511"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "6c42e99eaaafe58295b4678c904a8c3bac84f053e5b737210d2fe8b5d6cd5425"
+  end
+
+  # macOS builds from source (or pours a bottle); Linux installs the release
+  # binary, which reads Android projects only. On a new release, all three
+  # digests change (the source tarball here and the two in on_linux),
+  # and so does `version`.
+  on_macos do
+    url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.9.0.tar.gz"
+    sha256 "422e6becb08763a67c0c2ee204e3f409bdbc1ba3af64fa6f89dff0dfba076463"
+
+    # Swift 6.0 tools, which ship with Xcode 16.0. This said Xcode 16.3 and
+    # :ventura for several releases, which promised an install that could not
+    # work — 16.3 cannot be installed before macOS 15, so a Sonoma user got a
+    # compile error rather than a binary. v1.2.1 lowered the tools version, and
+    # this is the first formula that can honestly reach back to Sonoma.
+    #
+    # Keel runs on Ventura; it is the build that cannot happen there.
+    depends_on xcode: ["16.0", :build]
+    depends_on macos: :sonoma
+  end
+
+  on_linux do
+    # The release attaches a statically linked binary per architecture
+    # (glibc 2.35+), built and smoke-tested by Keel's release workflow.
+    on_intel do
+      url "https://github.com/GRimAce11/Keel/releases/download/v1.9.0/keel-linux-x86_64.tar.gz"
+      sha256 "37c3a3cdad4d792fa39e2b2ca7bfc69f6b1f64b761195d1329ba50a2d9fa0ae6"
+    end
+    on_arm do
+      url "https://github.com/GRimAce11/Keel/releases/download/v1.9.0/keel-linux-aarch64.tar.gz"
+      sha256 "169eea7d4bc0dc50079fe2d127e355c2e501a14f5ecd99422750cebd2da320c8"
+    end
+  end
 
   def install
+    if OS.linux?
+      # The tarball holds the binary and its resource folder side by side; an
+      # exec script keeps them together, for the reason given below.
+      libexec.install "keel", "Keel_KeelKit.resources"
+      bin.write_exec_script libexec/"keel"
+      return
+    end
+
     # --disable-sandbox: SwiftPM resolves swift-argument-parser and swift-syntax
     # over the network, which Homebrew's build sandbox blocks.
     system "swift", "build", "--disable-sandbox", "-c", "release"
@@ -37,6 +71,19 @@ class Keel < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/keel --version")
+
+    if OS.linux?
+      # Linux reads Android: prove it reads one, not only that it starts.
+      (testpath/"shop/settings.gradle.kts").write "rootProject.name = \"Shop\"\ninclude(\":app\")\n"
+      (testpath/"shop/app/build.gradle.kts").write "plugins { id(\"com.android.application\") }\n"
+      (testpath/"shop/app/src/main/java/com/acme/shop/CartViewModel.kt").write <<~KOTLIN
+        package com.acme.shop
+        class CartViewModel(val repository: CartRepository) : ViewModel()
+        interface CartRepository
+      KOTLIN
+      assert_match "CartViewModel", shell_output("#{bin}/keel where CartViewModel --path #{testpath}/shop")
+      return
+    end
 
     # Generation is what is worth proving: a binary that runs but writes a
     # broken project would sail past a version check.

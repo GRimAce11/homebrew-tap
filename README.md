@@ -6,6 +6,10 @@ Homebrew formulae for [Keel](https://github.com/GRimAce11/Keel).
 brew install GRimAce11/tap/keel
 ```
 
+This works on macOS and on Linux, including Windows through WSL. On macOS Keel
+reads iOS and Android projects; on Linux it installs the release binary and
+reads Android projects only.
+
 Or tap first, if you would rather see what you are adding:
 
 ```bash
@@ -29,7 +33,9 @@ curl -sL -o /tmp/keel.tar.gz \
 shasum -a 256 /tmp/keel.tar.gz
 ```
 
-Put the tag in `url` and that digest in `sha256`. Both must change together: a
+Put the tag in `url` and that digest in `sha256` (under `on_macos`), and set
+`version`. Under `on_linux`, point both binary URLs at the new tag and take their
+digests from the `.sha256` files attached to Keel's release. Both must change together: a
 version bump with a stale digest fails the download, and a new digest against an
 old tag installs the wrong thing.
 
