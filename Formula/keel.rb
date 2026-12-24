@@ -5,6 +5,12 @@ class Keel < Formula
   license "MIT"
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/GRimAce11/homebrew-tap/releases/download/bottle-1.10.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "d57377673935cdf38ee2592365621efbcd9d2922e6fa7ff5c9193dfb7708cbd2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "3b9a97939e1d0a418d37f650307de5a6a6b3235a577f77e2f0b5d81ed7f2f57c"
+  end
+
   # macOS builds from source (or pours a bottle); Linux installs the release
   # binary, which reads Android projects only. On a new release, all three
   # digests change (the source tarball here and the two in on_linux),
