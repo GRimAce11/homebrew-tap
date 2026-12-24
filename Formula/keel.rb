@@ -1,23 +1,17 @@
 class Keel < Formula
   desc "Understand iOS and Android codebases from the terminal"
   homepage "https://github.com/GRimAce11/Keel"
-  version "1.9.1"
+  version "1.10.0"
   license "MIT"
   head "https://github.com/GRimAce11/Keel.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/GRimAce11/homebrew-tap/releases/download/bottle-1.9.1"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7bec3d9723687b37e80eae1c320d76c4a059fb66c51c643e08225a08a2c67d54"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e3ae252e718c60258b538fd47e629cce1420657eb8690c97b0a51f76f4da80f2"
-  end
 
   # macOS builds from source (or pours a bottle); Linux installs the release
   # binary, which reads Android projects only. On a new release, all three
   # digests change (the source tarball here and the two in on_linux),
   # and so does `version`.
   on_macos do
-    url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.9.1.tar.gz"
-    sha256 "a0a6da7df0e83685eaffc97e247785fb3e4ececf597db5243dfa3497f028b2e8"
+    url "https://github.com/GRimAce11/Keel/archive/refs/tags/v1.10.0.tar.gz"
+    sha256 "5392fd237778211cea8b8ac94520912c86f88be28dd06b0e5e12c4925d524689"
 
     # Swift 6.0 tools, which ship with Xcode 16.0. This said Xcode 16.3 and
     # :ventura for several releases, which promised an install that could not
@@ -34,12 +28,12 @@ class Keel < Formula
     # The release attaches a statically linked binary per architecture
     # (glibc 2.35+), built and smoke-tested by Keel's release workflow.
     on_intel do
-      url "https://github.com/GRimAce11/Keel/releases/download/v1.9.1/keel-linux-x86_64.tar.gz"
-      sha256 "129410d1c07c15be2b3de084e96834bc5a97c1ce6f61caed0fd894dc9e6ef055"
+      url "https://github.com/GRimAce11/Keel/releases/download/v1.10.0/keel-linux-x86_64.tar.gz"
+      sha256 "fe58a28cc254deed38c4fe2d1631837e7897947d15dc67e7cd178a65cd49165b"
     end
     on_arm do
-      url "https://github.com/GRimAce11/Keel/releases/download/v1.9.1/keel-linux-aarch64.tar.gz"
-      sha256 "45a84e7717c734bfebaa604fbc441bdb90ada93745ce2e18baf58fa3d8049b70"
+      url "https://github.com/GRimAce11/Keel/releases/download/v1.10.0/keel-linux-aarch64.tar.gz"
+      sha256 "39112ff2f313892b60953479bb09a5e9f186e0158f5a002fad6a91975a728f37"
     end
   end
 
