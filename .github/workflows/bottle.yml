@@ -53,7 +53,10 @@ jobs:
         # macOS falls back to the Sequoia bottle. Intel was considered and
         # declined: the only remaining x86_64 label is billed, and Apple
         # stopped shipping Intel in 2023.
-        os: [macos-26, macos-15]
+        #
+        # macos-15 was dropped at Keel 1.12.0: Sequoia builds from source, as
+        # Sonoma does. Newer macOS than the runner pours the macos-26 bottle.
+        os: [macos-26]
 
     steps:
       - uses: actions/checkout@v4
