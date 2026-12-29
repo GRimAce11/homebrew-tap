@@ -48,7 +48,11 @@ class Keel < Formula
 
     # --disable-sandbox: SwiftPM resolves swift-argument-parser and swift-syntax
     # over the network, which Homebrew's build sandbox blocks.
-    system "swift", "build", "--disable-sandbox", "-c", "release"
+    #
+    # --build-system native: Swift Build, the default from SwiftPM 6.4, fails
+    # here on the C parsers, apparently because it drops the environment that
+    # Homebrew's compiler shim needs. "native" is deprecated, so revisit this.
+    system "swift", "build", "--disable-sandbox", "--build-system", "native", "-c", "release"
 
     # Keel's templates ship inside a SwiftPM resource bundle, and Bundle.module
     # looks for it beside the executable. Installing the binary alone leaves
